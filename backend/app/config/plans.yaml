@@ -1,0 +1,21 @@
+plans:
+  free:
+    display_name: "Free"
+    monthly_token_limit: 1000000
+    monthly_cost_limit: 0
+    allowed_quality_tiers: [1]
+    color: "#6b7280"
+
+  pro:
+    display_name: "Pro"
+    monthly_token_limit: 10000000
+    monthly_cost_limit: 20.00
+    allowed_quality_tiers: [1, 2]
+    color: "#8b5cf6"
+
+  enterprise:
+    display_name: "Enterprise"
+    monthly_token_limit: 100000000
+    monthly_cost_limit: 500.00
+    allowed_quality_tiers: [1, 2, 3]
+    color: "#f59e0b"

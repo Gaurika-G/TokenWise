@@ -1,0 +1,102 @@
+models:
+  # Claude family
+  claude-haiku-3-5:
+    family: claude
+    display_name: "Claude Haiku 3.5"
+    provider: Anthropic
+    input_cost_per_1m: 0.80
+    output_cost_per_1m: 4.00
+    context_window: 200000
+    speed: fast
+    quality_tier: 1
+    strengths: [summarization, simple_qa, classification, quick_tasks]
+
+  claude-sonnet-4:
+    family: claude
+    display_name: "Claude Sonnet 4"
+    provider: Anthropic
+    input_cost_per_1m: 3.00
+    output_cost_per_1m: 15.00
+    context_window: 200000
+    speed: medium
+    quality_tier: 2
+    strengths: [coding, reasoning, writing, analysis, complex_tasks]
+
+  claude-opus-4:
+    family: claude
+    display_name: "Claude Opus 4"
+    provider: Anthropic
+    input_cost_per_1m: 15.00
+    output_cost_per_1m: 75.00
+    context_window: 200000
+    speed: slow
+    quality_tier: 3
+    strengths: [complex_reasoning, research, long_context, creative, agentic]
+
+  # GPT family
+  gpt-4o-mini:
+    family: gpt
+    display_name: "GPT-4o mini"
+    provider: OpenAI
+    input_cost_per_1m: 0.15
+    output_cost_per_1m: 0.60
+    context_window: 128000
+    speed: fast
+    quality_tier: 1
+    strengths: [summarization, simple_qa, classification, quick_tasks]
+
+  gpt-4o:
+    family: gpt
+    display_name: "GPT-4o"
+    provider: OpenAI
+    input_cost_per_1m: 2.50
+    output_cost_per_1m: 10.00
+    context_window: 128000
+    speed: medium
+    quality_tier: 2
+    strengths: [coding, vision, analysis, reasoning, complex_tasks]
+
+  gpt-4-5:
+    family: gpt
+    display_name: "GPT-4.5"
+    provider: OpenAI
+    input_cost_per_1m: 75.00
+    output_cost_per_1m: 150.00
+    context_window: 128000
+    speed: slow
+    quality_tier: 3
+    strengths: [complex_reasoning, creative, research, agentic]
+
+  # Gemini family
+  gemini-flash-2-0:
+    family: gemini
+    display_name: "Gemini Flash 2.0"
+    provider: Google
+    input_cost_per_1m: 0.10
+    output_cost_per_1m: 0.40
+    context_window: 1000000
+    speed: very_fast
+    quality_tier: 1
+    strengths: [summarization, long_context, quick_tasks, classification]
+
+  gemini-pro-2-0:
+    family: gemini
+    display_name: "Gemini Pro 2.0"
+    provider: Google
+    input_cost_per_1m: 1.25
+    output_cost_per_1m: 5.00
+    context_window: 2000000
+    speed: medium
+    quality_tier: 2
+    strengths: [long_context, analysis, coding, reasoning, multimodal]
+
+  gemini-ultra-2-0:
+    family: gemini
+    display_name: "Gemini Ultra 2.0"
+    provider: Google
+    input_cost_per_1m: 10.00
+    output_cost_per_1m: 30.00
+    context_window: 2000000
+    speed: slow
+    quality_tier: 3
+    strengths: [complex_reasoning, research, long_context, creative, multimodal]
