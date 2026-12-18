@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenWise</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #ffffff;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-logo { font-size: 22px; }
+    .header-text h1 { font-size: 16px; font-weight: 800; color: white; }
+    .header-text p  { font-size: 11px; color: #ddd6fe; margin-top: 2px; }
+
+    .section {
+      padding: 16px 18px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .plan-btn {
+      padding: 8px 4px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .plan-btn:hover { border-color: #a78bfa; }
+    .plan-btn.active {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .plan-btn .plan-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: #374151;
+    }
+    .plan-btn.active .plan-name { color: #7c3aed; }
+    .plan-btn .plan-tokens {
+      font-size: 9px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .platforms {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .platform-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: #f9fafb;
+      border-radius: 8px;
+    }
+
+    .platform-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .platform-status {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .platform-status.supported {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .footer {
+      padding: 12px 18px;
+      text-align: center;
+    }
+    .footer a {
+      font-size: 11px;
+      color: #7c3aed;
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    .tip-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #5b21b6;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="header-logo">⬡</span>
+    <div class="header-text">
+      <h1>TokenWise</h1>
+      <p>AI Model Router &amp; Token Advisor</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Your Plan Tier</div>
+    <div class="plan-grid">
+      <button class="plan-btn" data-plan="free">
+        <div class="plan-name">Free</div>
+        <div class="plan-tokens">1M/mo</div>
+      </button>
+      <button class="plan-btn" data-plan="pro">
+        <div class="plan-name">Pro</div>
+        <div class="plan-tokens">10M/mo</div>
+      </button>
+      <button class="plan-btn" data-plan="enterprise">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-tokens">100M/mo</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Supported Platforms</div>
+    <div class="platforms">
+      <div class="platform-row">
+        <span class="platform-name">🤖 ChatGPT</span>
+        <span class="platform-status supported">Active</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">⬡ Claude</span>
+        <span class="platform-status supported">Active</span>
+      </div>
+      <div class="platform-row">
+        <span class="platform-name">◈ Gemini</span>
+        <span class="platform-status supported">Active</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="tip-box">
+      💡 Open any AI chat and start typing — the TokenWise panel appears automatically with real-time model recommendations.
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com/Gaurika-G/TokenWise" target="_blank">GitHub — Gaurika-G/TokenWise</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

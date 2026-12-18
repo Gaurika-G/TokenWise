@@ -1,0 +1,317 @@
+/* TokenWise Overlay — injected into ChatGPT / Claude / Gemini */
+
+#tokenwise-panel {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  width: 320px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#tokenwise-panel.tw-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+#tokenwise-panel.tw-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tw-card {
+  background: #ffffff;
+  border: 1.5px solid #ddd6fe;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.12), 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .tw-card {
+    background: #1e1b2e;
+    border-color: #4c1d95;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .tw-body { color: #e9d5ff !important; }
+  .tw-muted { color: #a78bfa !important; }
+  .tw-task-badge { background: #2d1f5e !important; }
+  .tw-model-row { background: #2d1b69 !important; border-color: #4c1d95 !important; }
+  .tw-alt-row { background: #1a1730 !important; border-color: #312e81 !important; }
+  .tw-token-row { background: #1a1730 !important; }
+  .tw-divider { border-color: #312e81 !important; }
+  .tw-header { background: linear-gradient(135deg, #4c1d95, #5b21b6) !important; }
+}
+
+.tw-header {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tw-header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: white;
+}
+
+.tw-logo {
+  font-size: 15px;
+}
+
+.tw-header-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: white;
+  letter-spacing: 0.03em;
+}
+
+.tw-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tw-platform-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.tw-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+}
+.tw-close:hover { color: white; }
+
+.tw-body {
+  padding: 12px 14px;
+  color: #1f2937;
+}
+
+.tw-task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tw-task-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #ede9fe;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b21b6;
+  text-transform: capitalize;
+}
+
+.tw-confidence {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-left: auto;
+}
+
+.tw-model-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf5ff;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.tw-model-left {}
+
+.tw-model-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #4c1d95;
+}
+
+.tw-model-provider {
+  font-size: 10px;
+  color: #7c3aed;
+  margin-top: 1px;
+}
+
+.tw-model-right {
+  text-align: right;
+}
+
+.tw-model-cost {
+  font-weight: 700;
+  font-size: 14px;
+  color: #7c3aed;
+}
+
+.tw-model-cost-range {
+  font-size: 9px;
+  color: #9ca3af;
+}
+
+.tw-rec-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #7c3aed;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tw-alts {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tw-alt-row {
+  flex: 1;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.tw-alt-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.tw-alt-label.cheaper { color: #059669; }
+.tw-alt-label.quality { color: #d97706; }
+
+.tw-alt-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tw-alt-cost {
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.tw-divider {
+  border: none;
+  border-top: 1px solid #f3f4f6;
+  margin: 8px 0;
+}
+
+.tw-token-row {
+  display: flex;
+  gap: 6px;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.tw-token-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.tw-token-value {
+  font-weight: 700;
+  font-size: 13px;
+  color: #4c1d95;
+}
+
+.tw-token-label {
+  font-size: 9px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.tw-muted {
+  color: #9ca3af;
+  font-size: 11px;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.tw-complexity-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tw-complexity-label {
+  font-size: 10px;
+  color: #9ca3af;
+  min-width: 68px;
+}
+
+.tw-complexity-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: #f3f4f6;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tw-complexity-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  background: #7c3aed;
+}
+
+.tw-complexity-text {
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 56px;
+  text-align: right;
+}
+
+/* Minimized toggle button */
+#tokenwise-toggle {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  cursor: pointer;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  transition: transform 0.15s ease;
+  color: white;
+  font-size: 18px;
+}
+#tokenwise-toggle:hover { transform: scale(1.08); }
+
+#tokenwise-toggle.tw-panel-open { display: none; }
