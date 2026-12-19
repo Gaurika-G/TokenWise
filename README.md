@@ -20,7 +20,28 @@
 Or using a cheap model for something that really needs Claude Opus?*  
 **TokenWise solves that — in real time, as you type.**
 
+<br/>
+
+![TokenWise Demo](docs/demo.gif)
+
 </div>
+
+---
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshot-full-results.jpg" alt="Full results view — task classification, model recommendations, and token dashboard" />
+      <br/><sub><b>Full results — task classified, 3 model picks, token breakdown</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshot-model-cards-full.jpg" alt="Model cards — Recommended (Claude Haiku), Most Affordable (Gemini Flash), Best Quality (GPT-4o mini)" />
+      <br/><sub><b>Model cards with cost estimates and capability tags</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
