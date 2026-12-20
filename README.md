@@ -28,7 +28,7 @@ Or using a cheap model for something that really needs Claude Opus?*
 
 ---
 
-## 📸 Screenshots
+## Demo
 
 <table>
   <tr>
@@ -45,7 +45,7 @@ Or using a cheap model for something that really needs Claude Opus?*
 
 ---
 
-## ✨ What it does
+## What it does
 
 You type a prompt. TokenWise immediately:
 
@@ -59,7 +59,7 @@ All of this happens in **under 50ms**, with zero AI API calls. It's pure math an
 
 ---
 
-## 🖥️ Browser Extension — works inside any AI chat
+## Browser Extension — works inside any AI chat
 
 The killer feature: a floating panel that **lives inside ChatGPT, Claude, and Gemini** as you type.
 
@@ -93,7 +93,7 @@ No backend. No API keys. It runs entirely in the browser — install it and forg
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option A — Browser Extension (recommended)
 
@@ -124,7 +124,7 @@ npm run dev
 
 ---
 
-## 🧠 How it actually works
+## How it actually works
 
 TokenWise is **not an AI**. It uses rule-based logic and math — which makes it instant, transparent, and free.
 
@@ -174,7 +174,7 @@ Returned as three values: low / mid / high.
 
 ---
 
-## 📊 Supported Models
+## Supported Models
 
 | Model | Provider | Input $/1M | Output $/1M | Tier | Speed |
 |-------|----------|-----------|------------|------|-------|
@@ -192,7 +192,7 @@ Returned as three values: low / mid / high.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 TokenWise/
@@ -230,7 +230,7 @@ The classifier implements a `TaskClassifierProtocol` — swap in an ML model by 
 
 ---
 
-## 🔌 API
+## API
 
 The backend exposes a simple REST API you can call from your own code:
 
@@ -267,7 +267,7 @@ curl -X POST http://localhost:8000/api/analyze \
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Publish to Chrome Web Store
 - [ ] Firefox (Manifest v2) support
@@ -280,7 +280,7 @@ curl -X POST http://localhost:8000/api/analyze \
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Extension:** Vanilla JavaScript (ES2020), Chrome MV3, CSS custom properties  
 **Backend:** Python 3.11+, FastAPI, Pydantic v2, tiktoken, PyYAML  
@@ -289,7 +289,7 @@ curl -X POST http://localhost:8000/api/analyze \
 
 ---
 
-## 📄 License
+## License
 
 MIT — do whatever you want with it.
 
